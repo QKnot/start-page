@@ -60,13 +60,16 @@ const links = [...sectionsView.querySelectorAll('section')].flatMap((section) =>
     return [...section.querySelectorAll('.links a')].map((a) => {
         const title = a.textContent.replace(/\s+/g, ' ').trim();
         const site = siteName(a);
+        // A section can be split into groups, each an <h3> followed by its list
+        const heading = a.closest('.links').previousElementSibling;
+        const group = heading.tagName === 'H3' ? heading.firstChild.textContent.trim() : sectionTitle;
         return {
-            title, site, sectionTitle,
+            title, site, group,
             href: a.getAttribute('href'),
             accent: section.style.getPropertyValue('--accent'),
             lower: title.toLowerCase(),
             initials: (title.toLowerCase().match(/[a-z0-9]+/g) || []).map((w) => w[0]).join(''),
-            extra: `${sectionTitle} ${site}`.toLowerCase()
+            extra: `${sectionTitle} ${group} ${site}`.toLowerCase()
         };
     });
 });
@@ -297,7 +300,7 @@ function runSearch() {
             const a = makeLink(link);
             a.append(
                 highlighted(link, words),
-                el('span', 'in', link.sectionTitle),
+                el('span', 'in', link.group),
                 el('span', 'site', link.site)
             );
             addResult(a, link.accent);
