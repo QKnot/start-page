@@ -5,57 +5,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>~/dashboard — Rahul Kumar Ghosh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
+    <!-- Runs before the page draws, so a saved light theme never flashes dark -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+        } catch { /* storage blocked: stay dark */ }
+    </script>
 </head>
 
 <body>
-    <div class="container">
-        <header>
-            <div class="header-content">
-                <div class="title-group">
-                    <p class="prompt-line"><span class="prompt-symbol">❯</span> whoami</p>
+    <div class="app">
+        <aside class="side">
+            <header class="who">
+                <div>
+                    <p class="prompt"><span>❯</span> whoami</p>
                     <h1><a href="https://qknot.github.io/Portfolio/" target="_blank">Rahul Kumar Ghosh</a></h1>
-                    <p class="subtitle">// B.Sc. in Computer Science &amp; Engineering</p>
+                    <p class="subtitle">B.Sc. in Computer Science &amp; Engineering</p>
                 </div>
-                <div class="status-bar">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <div class="status-text">
+                <div class="clock">
+                    <div>
                         <span id="clockTime" class="clock-time">00:00:00</span>
-                        <span id="clockDate" class="clock-date">Thursday, January 15, 2026</span>
+                        <span id="clockDate" class="clock-date"></span>
                     </div>
+                    <button type="button" id="themeToggle" class="theme-toggle">
+                        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    </button>
+                </div>
+            </header>
+            <!-- Filled in by app.js from the sections below -->
+            <nav id="sectionNav" class="nav" aria-label="Sections"></nav>
+        </aside>
+
+        <main>
+            <div class="search">
+                <div class="search-box">
+                    <span class="search-prompt" aria-hidden="true">❯</span>
+                    <input type="text" id="searchInput" placeholder="Search links"
+                        aria-label="Search links" role="combobox" aria-expanded="false" aria-controls="results"
+                        aria-autocomplete="list" autocomplete="off" spellcheck="false">
+                    <kbd id="searchHint">/</kbd>
                 </div>
             </div>
-        </header>
 
-        <div class="search-container">
-            <span class="search-prompt" aria-hidden="true">❯</span>
-            <input type="text" id="searchInput" class="search-input" placeholder="search links or tools"
-                autocomplete="off" spellcheck="false">
-        </div>
+            <div id="searchView" hidden>
+                <p id="searchStatus" class="status" role="status"></p>
+                <ul id="results" class="results" role="listbox" aria-label="Search results"></ul>
+            </div>
 
-        <div class="grid" id="linksGrid">
-
-            <div class="card card--wide" style="--accent:#c792ea">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">links.sh</span>
-                    <span class="count">15 items</span>
-                </div>
-                <h2 class="card-heading">Important Links</h2>
-                <ul>
+            <!-- To add a link, add an <li> to a section. Counts, site names, the
+                 sidebar and search all update themselves. -->
+            <div id="sections">
+            <section id="links" style="--accent:#c792ea">
+                <h2>Important Links</h2>
+                <ul class="links">
                     <li><a href="https://scholar.google.com/?pli=1" target="_blank">Google Scholar</a></li>
                     <li><a href="https://github.com/QKnot" target="_blank">Github</a></li>
                     <li><a href="https://mail.google.com/mail/u/0/#inbox" target="_blank">Gmail</a></li>
-                    <li><a href="https://docs.google.com/document/d/1GNmWHL917Z0Bi8FUKjmBAOYcDsUCueNTaZnRwffglZI/edit?tab=t.0#heading=h.tx5po35aoeh2"
-                            target="_blank">Daily Plan</a></li>
-                    <li><a href="https://docs.google.com/document/u/1/?ec=wgc-docs-globalnav-goto"
-                            target="_blank">Google Docs</a></li>
+                    <li><a href="https://docs.google.com/document/d/1GNmWHL917Z0Bi8FUKjmBAOYcDsUCueNTaZnRwffglZI/edit?tab=t.0#heading=h.tx5po35aoeh2" target="_blank">Daily Plan</a></li>
+                    <li><a href="https://docs.google.com/document/u/1/?ec=wgc-docs-globalnav-goto" target="_blank">Google Docs</a></li>
                     <li><a href="https://classroom.google.com/u/1/" target="_blank">Google Classroom</a></li>
-                    <li><a href="https://snippet-generator.app/?description=&tabtrigger=&snippet=&mode=vscode"
-                            target="_blank">VS Code Snippet Generator</a></li>
+                    <li><a href="https://snippet-generator.app/?description=&tabtrigger=&snippet=&mode=vscode" target="_blank">VS Code Snippet Generator</a></li>
                     <li><a href="https://www.overleaf.com/" target="_blank">Overleaf</a></li>
-                    <li><a href="https://polygon.codeforces.com/login?ccid=92167f2a04b23c084c43381620753a3c"
-                            target="_blank">Codeforces Polygon</a></li>
+                    <li><a href="https://polygon.codeforces.com/login?ccid=92167f2a04b23c084c43381620753a3c" target="_blank">Codeforces Polygon</a></li>
                     <li><a href="https://docs.google.com/presentation/u/0/?ec=wgc-slides-[module]-goto" target="_blank">Google Slides</a></li>
                     <li><a href="https://www.kaggle.com/" target="_blank">Kaggle</a></li>
                     <li><a href="https://colab.research.google.com/" target="_blank">Google Colab</a></li>
@@ -64,16 +80,11 @@
                     <li><a href="https://q73939133.github.io/Bullet-Journal/" target="_blank">Bullet Journal</a></li>
                     <li><a href="https://q73939133.github.io/Lexicard/" target="_blank">Lexicard</a></li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="card card--wide" style="--accent:#82aaff">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">chat.py</span>
-                    <span class="count">14 items</span>
-                </div>
-                <h2 class="card-heading">AI &amp; LLMs</h2>
-                <ul>
+            <section id="ai" style="--accent:#82aaff">
+                <h2>AI &amp; LLMs</h2>
+                <ul class="links">
                     <li><a href="https://x.com/i/grok" target="_blank">Grok</a></li>
                     <li><a href="https://chat.openai.com/" target="_blank">ChatGPT</a></li>
                     <li><a href="https://www.perplexity.ai/" target="_blank">Perplexity</a></li>
@@ -89,38 +100,23 @@
                     <li><a href="https://huggingface.co/chat/" target="_blank">Hugging Chat</a></li>
                     <li><a href="https://www.cohere.com/" target="_blank">Cohere</a></li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="card" style="--accent:#89ca78">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">study.ipynb</span>
-                    <span class="count">4 items</span>
-                </div>
-                <h2 class="card-heading">AI &amp; ML Learning</h2>
-                <ul>
-                    <li><a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/course/"
-                            target="_blank">MIT Intro to ML</a></li>
-                    <li><a href="https://www.coursera.org/specializations/machine-learning-introduction"
-                            target="_blank">ML Specialization</a></li>
-                    <li><a href="https://www.coursera.org/learn/machine-learning?specialization=machine-learning-introduction"
-                            target="_blank">Supervised ML</a></li>
+            <section id="ml" style="--accent:#89ca78">
+                <h2>AI &amp; ML Learning</h2>
+                <ul class="links">
+                    <li><a href="https://openlearninglibrary.mit.edu/courses/course-v1:MITx+6.036+1T2019/course/" target="_blank">MIT Intro to ML</a></li>
+                    <li><a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank">ML Specialization</a></li>
+                    <li><a href="https://www.coursera.org/learn/machine-learning?specialization=machine-learning-introduction" target="_blank">Supervised ML</a></li>
                     <li><a href="https://cloud.google.com/explainable-ai" target="_blank">Explainable AI</a></li>
                     <li><a href="https://docs.pytorch.org/tutorials/" target="_blank">PyTorch Tutorials</a></li>
-                    
                 </ul>
-            </div>
+            </section>
 
-            <div class="card" style="--accent:#f78c6c">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">solve.cpp</span>
-                    <span class="count">7 items</span>
-                </div>
-                <h2 class="card-heading">Problem Solving</h2>
-                <ul>
-                    <li><a href="https://www.techinterviewhandbook.org/grind75/?hours=7&weeks=26" target="_blank">Grind
-                            75</a></li>
+            <section id="solving" style="--accent:#f78c6c">
+                <h2>Problem Solving</h2>
+                <ul class="links">
+                    <li><a href="https://www.techinterviewhandbook.org/grind75/?hours=7&weeks=26" target="_blank">Grind 75</a></li>
                     <li><a href="https://neetcode.io/" target="_blank">Neetcode</a></li>
                     <li><a href="https://leetcode.com/u/QKnot/" target="_blank">LeetCode Profile</a></li>
                     <li><a href="https://youkn0wwho.academy/topic-list" target="_blank">YouKn0wwho</a></li>
@@ -128,11 +124,11 @@
                     <li><a href="https://codeforces.com/profile/QKnot" target="_blank">Codeforces</a></li>
                     <li><a href="https://cses.fi/problemset/" target="_blank">CSES</a></li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="card">
-                <h2><i data-lucide="atom"></i> Quantum</h2>
-                <ul>
+            <section id="quantum" style="--accent:#7fdbca">
+                <h2>Quantum</h2>
+                <ul class="links">
                     <li><a href="https://openqasm.com/" target="_blank">OpenQASM</a></li>
                     <li><a href="https://quantum-computing.ibm.com/" target="_blank">IBM Quantum</a></li>
                     <li><a href="https://qiskit.org/" target="_blank">Qiskit</a></li>
@@ -140,49 +136,32 @@
                     <li><a href="https://qiskit.org/textbook/preface.html" target="_blank">Qiskit Textbook</a></li>
                     <li><a href="https://www.freequantumcomputing.com/courses/" target="_blank">Free Quantum Computing Courses</a></li>
                     <li><a href="https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information#recommended-background" target="_blank">IBM Quantum Information Basics</a></li>
-                
                 </ul>
-            </div>
+            </section>
 
-            <div class="card" style="--accent:#89ddff">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">courses.md</span>
-                    <span class="count">3 items</span>
-                </div>
-                <h2 class="card-heading">Courses</h2>
-                <ul>
+            <section id="courses" style="--accent:#89ddff">
+                <h2>Courses</h2>
+                <ul class="links">
                     <li><a href="https://ocw.mit.edu/" target="_blank">MIT OCW</a></li>
                     <li><a href="https://www.coursera.org/" target="_blank">Coursera</a></li>
                     <li><a href="https://www.edx.org/" target="_blank">edX</a></li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="card" style="--accent:#ff5874">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">mentors.md</span>
-                    <span class="count">5 items</span>
-                </div>
-                <h2 class="card-heading">Figures</h2>
-                <ul>
+            <section id="figures" style="--accent:#ff5874">
+                <h2>Figures</h2>
+                <ul class="links">
                     <li><a href="https://matt.might.net/" target="_blank">Matt Might</a></li>
                     <li><a href="https://www.lexfridman.com/" target="_blank">Lex Fridman</a></li>
                     <li><a href="https://www.cs.toronto.edu/~ilya/" target="_blank">Ilya Sutskever</a></li>
                     <li><a href="http://karpathy.github.io/" target="_blank">Andrej Karpathy</a></li>
                     <li><a href="https://www.scottaaronson.com/" target="_blank">Scott Aaronson</a></li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="card card--wide" style="--accent:#c792ea">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">social.json</span>
-                    <span class="count">18 items</span>
-                </div>
-                <h2 class="card-heading">Social &amp; Media</h2>
-                <ul>
-                    
+            <section id="social" style="--accent:#c792ea">
+                <h2>Social &amp; Media</h2>
+                <ul class="links">
                     <li><a href="https://open.spotify.com/" target="_blank">Spotify</a></li>
                     <li><a href="https://web.telegram.org/k/" target="_blank">Telegram (Web)</a></li>
                     <li><a href="https://x.com/home" target="_blank">X (Twitter)</a></li>
@@ -200,16 +179,11 @@
                     <li><a href="https://www.tumblr.com/" target="_blank">Tumblr</a></li>
                     <li><a href="https://mastodon.social/" target="_blank">Mastodon</a></li>
                 </ul>
-            </div>
-            
-            <div class="card card--wide" style="--accent:#ffd166">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">english_resources.md</span>
-                    <span class="count">16 items</span>
-                </div>
-                <h2 class="card-heading">English Learning Resources</h2>
-                <ul>
+            </section>
+
+            <section id="english" style="--accent:#ffd166">
+                <h2>English Learning Resources</h2>
+                <ul class="links">
                     <li><a href="https://www.youtube.com/watch?v=NzTEZgFEr9k&feature=youtu.be" target="_blank">English Proficiency Test (video)</a></li>
                     <li><a href="https://learningenglish.voanews.com/p/5644.html" target="_blank">American English Course (A1-B1) - VOA</a></li>
                     <li><a href="https://www.bbc.co.uk/learningenglish/" target="_blank">BBC Learning English</a></li>
@@ -228,42 +202,28 @@
                     <li><a href="https://www.khanacademy.org/humanities/grammar" target="_blank">Advanced Grammar - Khan Academy</a></li>
                     <li><a href="http://Freekidsbooks.org" target="_blank">Reading - Beginner (Free Kids Books)</a></li>
                     <li><a href="https://Projectgutenberg.org" target="_blank">Reading - Advanced (Project Gutenberg)</a></li>
-                    
                 </ul>
-            </div>
+            </section>
 
-            <div class="card" style="--accent:#82aaff">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">play.exe</span>
-                    <span class="count">1 item</span>
-                </div>
-                <h2 class="card-heading">Games</h2>
-                <ul>
+            <section id="games" style="--accent:#82aaff">
+                <h2>Games</h2>
+                <ul class="links">
                     <li><a href="https://www.chess.com/home" target="_blank">Chess</a></li>
                 </ul>
-            </div>
+            </section>
 
-            <div class="card" style="--accent:#ffcb6b">
-                <div class="card-titlebar">
-                    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="filename">linux.sh</span>
-                    <span class="count">2 items</span>
-                </div>
-                <h2 class="card-heading">Linux &amp; Bash</h2>
-                <ul>
+            <section id="linux" style="--accent:#ffcb6b">
+                <h2>Linux &amp; Bash</h2>
+                <ul class="links">
                     <li><a href="https://linuxjourney.com/" target="_blank">Linux Journey</a></li>
                     <li><a href="https://ryanstutorials.net/bash-scripting-tutorial/" target="_blank">Bash Scripting Tutorial</a></li>
                     <li><a href="./Books/Linux/How_Linux_Works_what_Every_Superuser_Should_Know_2nd_Edition.pdf" target="_blank">How Linux Works (2nd Edition)</a></li>
                     <li><a href="./Books/Linux/ShottsWEJr-The-Linux-Command-Line-A-Complete-Introduction-2012.pdf" target="_blank">The Linux Command Line (2nd Edition)</a></li>
                     <li><a href="https://learngitbranching.js.org/" target="_blank">Learn Git Branching</a></li>
-                    
                 </ul>
+            </section>
             </div>
-
-        </div>
-
-        <p id="noResults" class="no-results">// no matches found — try a different query</p>
+        </main>
     </div>
 
     <script src="app.js"></script>
